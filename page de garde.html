@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ilyes&Mootaz Minigames</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --sky-top: #1a0533;
+      --sky-mid: #2d1b69;
+      --sky-bot: #4a2fa0;
+      --hill: #2e7d32;
+      --hill2: #388e3c;
+      --menu-bg: #5c3317;
+      --menu-border: #c67c3a;
+      --menu-inner: #3b1f0a;
+      --white: #f5f5f5;
+      --yellow: #ffd700;
+      --orange: #ff8c00;
+      --red: #e53935;
+      --green: #69f0ae;
+      --star: #fffde7;
+    }
+
+    body {
+      font-family: 'Press Start 2P', monospace;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 50%, var(--sky-bot) 80%, #2e3b1e 80%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      image-rendering: pixelated;
+    }
+
+   
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 70%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      width: 3px; height: 3px;
+      background: var(--star);
+    }
+    .star:nth-child(1)  { top:  5%; left: 10%; }
+    .star:nth-child(2)  { top:  8%; left: 25%; }
+    .star:nth-child(3)  { top:  3%; left: 40%; }
+    .star:nth-child(4)  { top: 12%; left: 55%; }
+    .star:nth-child(5)  { top:  6%; left: 70%; }
+    .star:nth-child(6)  { top: 15%; left: 85%; }
+    .star:nth-child(7)  { top: 20%; left: 15%; }
+    .star:nth-child(8)  { top: 18%; left: 45%; }
+    .star:nth-child(9)  { top: 25%; left: 62%; }
+    .star:nth-child(10) { top: 28%; left: 80%; }
+    .star:nth-child(11) { top: 32%; left: 30%; }
+    .star:nth-child(12) { top: 35%; left: 90%; width:4px; height:4px; }
+    .star:nth-child(13) { top:  2%; left: 92%; }
+    .star:nth-child(14) { top: 10%; left: 78%; }
+    .star:nth-child(15) { top: 40%; left:  5%; }
+
+    
+    .moon {
+      position: fixed;
+      top: 6%; right: 8%;
+      width: 48px; height: 48px;
+      background: var(--yellow);
+      box-shadow: 4px 4px 0 0 #b8860b;
+      z-index: 0;
+      animation: moonFloat 4s ease-in-out infinite;
+    }
+    @keyframes moonFloat {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    
+    .clouds { position: fixed; top: 0; left: 0; width: 100%; height: 50%; pointer-events: none; z-index: 0; }
+    .cloud {
+      position: absolute;
+      background: #b39ddb;
+      opacity: .45;
+    }
+    
+    .c1 { top:14%; left:5%; width:48px; height:16px; }
+    .c1::before { content:''; position:absolute; top:-8px; left:8px; width:32px; height:12px; background:#b39ddb; }
+    
+    .c2 { top:22%; left:60%; width:64px; height:16px; }
+    .c2::before { content:''; position:absolute; top:-8px; left:12px; width:40px; height:12px; background:#b39ddb; }
+    
+    .c3 { top:10%; left:38%; width:40px; height:12px; }
+    .c3::before { content:''; position:absolute; top:-8px; left:8px; width:24px; height:12px; background:#b39ddb; }
+
+    
+    .hills {
+      position: fixed;
+      bottom: 0; left: 0;
+      width: 100%; height: 28%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .hill {
+      position: absolute;
+      bottom: 0;
+      background: var(--hill);
+      border-top: 4px solid var(--hill2);
+    }
+    .hill1 { left:-2%; width:35%; height:68%; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+    .hill2 { left:28%; width:40%; height:85%; clip-path: polygon(0 100%, 50% 0, 100% 100%); background: var(--hill2); }
+    .hill3 { left:62%; width:42%; height:60%; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+    .hill4 { left:85%; width:25%; height:50%; clip-path: polygon(0 100%, 50% 0, 100% 100%); background: var(--hill2); }
+
+    
+    .bush { position: absolute; bottom:2px; background:#1b5e20; border-top:4px solid #4caf50; }
+    .b1 { left:12%; width:32px; height:18px; }
+    .b2 { left:35%; width:24px; height:14px; }
+    .b3 { left:72%; width:36px; height:20px; }
+    .b4 { left:88%; width:20px; height:12px; }
+
+    
+    .wrapper {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 16px;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    
+    .score-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      color: var(--white);
+      font-size: 7px;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 0 #000;
+      padding: 0 4px;
+    }
+    .score-bar span { color: var(--yellow); }
+
+
+    .game-title {
+      text-align: center;
+      color: var(--yellow);
+      font-size: clamp(9px, 3.2vw, 15px);
+      line-height: 1.8;
+      text-shadow:
+        3px 3px 0 #b8860b,
+        5px 5px 0 #000,
+        0 0 20px rgba(255,215,0,.5);
+      letter-spacing: 2px;
+      animation: titlePulse 2.5s ease-in-out infinite;
+    }
+    @keyframes titlePulse {
+      0%,100% { text-shadow: 3px 3px 0 #b8860b, 5px 5px 0 #000, 0 0 12px rgba(255,215,0,.4); }
+      50%      { text-shadow: 3px 3px 0 #b8860b, 5px 5px 0 #000, 0 0 28px rgba(255,215,0,.9); }
+    }
+
+   
+    .menu-box {
+      background: var(--menu-bg);
+      border: 6px solid var(--menu-border);
+      outline: 4px solid #2a1a08;
+      box-shadow:
+        0 0 0 8px #7a4a20,
+        0 0 0 10px #2a1a08,
+        0 0 30px rgba(198,124,58,.5),
+        0 0 60px rgba(198,124,58,.2);
+      padding: 28px 32px 32px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+      animation: menuGlow 3s ease-in-out infinite;
+    }
+    @keyframes menuGlow {
+      0%,100% { box-shadow: 0 0 0 8px #7a4a20, 0 0 0 10px #2a1a08, 0 0 24px rgba(198,124,58,.45), 0 0 50px rgba(198,124,58,.15); }
+      50%      { box-shadow: 0 0 0 8px #7a4a20, 0 0 0 10px #2a1a08, 0 0 40px rgba(198,124,58,.75), 0 0 80px rgba(198,124,58,.35); }
+    }
+
+    
+    .menu-box::before, .menu-box::after {
+      content: '★';
+      position: absolute;
+      color: var(--orange);
+      font-size: 10px;
+      text-shadow: 0 0 6px var(--orange);
+    }
+    .menu-box::before { top: 8px;  left: 12px; }
+    .menu-box::after  { top: 8px; right: 12px; }
+
+    .menu-title {
+      color: var(--white);
+      font-size: clamp(8px, 2.8vw, 12px);
+      letter-spacing: 3px;
+      text-shadow: 2px 2px 0 #000;
+      border-bottom: 3px solid var(--menu-border);
+      padding-bottom: 12px;
+      width: 100%;
+      text-align: center;
+    }
+
+   
+    .inner {
+      background: var(--menu-inner);
+      border: 3px solid #6d3b14;
+      width: 100%;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    
+    .diff-btn {
+      display: block;
+      width: 100%;
+      padding: 14px 12px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(8px, 2.5vw, 11px);
+      text-decoration: none;
+      text-align: center;
+      letter-spacing: 3px;
+      border: 3px solid transparent;
+      cursor: pointer;
+      position: relative;
+      transition: transform .08s, box-shadow .08s;
+    }
+
+    
+    .diff-btn::before {
+      content: '▶';
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 9px;
+      opacity: 0;
+      transition: opacity .1s, left .1s;
+    }
+
+    
+    .btn-easy {
+      background: #0d3b0d;
+      color: var(--green);
+      border-color: #1b5e20;
+      text-shadow: 0 0 8px var(--green);
+      box-shadow: inset 0 -4px 0 #051a05, 0 4px 0 #051a05;
+    }
+    .btn-easy::before { color: var(--green); }
+    .btn-easy:hover {
+      background: #1a5e1a;
+      color: #fff;
+      text-shadow: 0 0 14px #69f0ae, 0 0 28px #69f0ae;
+      border-color: var(--green);
+      transform: translateY(-3px);
+      box-shadow: inset 0 -4px 0 #051a05, 0 6px 0 #051a05, 0 0 20px rgba(105,240,174,.4);
+    }
+    .btn-easy:hover::before { opacity: 1; left: 16px; }
+
+    
+    .btn-medium {
+      background: #3b2a00;
+      color: var(--yellow);
+      border-color: #6d4c00;
+      text-shadow: 0 0 8px var(--yellow);
+      box-shadow: inset 0 -4px 0 #1a1200, 0 4px 0 #1a1200;
+    }
+    .btn-medium::before { color: var(--yellow); }
+    .btn-medium:hover {
+      background: #5c4200;
+      color: #fff;
+      text-shadow: 0 0 14px #ffd700, 0 0 28px #ffd700;
+      border-color: var(--yellow);
+      transform: translateY(-3px);
+      box-shadow: inset 0 -4px 0 #1a1200, 0 6px 0 #1a1200, 0 0 20px rgba(255,215,0,.4);
+    }
+    .btn-medium:hover::before { opacity: 1; left: 16px; }
+
+    
+    .btn-hard {
+      background: #3b0000;
+      color: #ff5252;
+      border-color: #7f0000;
+      text-shadow: 0 0 8px #ff5252;
+      box-shadow: inset 0 -4px 0 #1a0000, 0 4px 0 #1a0000;
+    }
+    .btn-hard::before { color: #ff5252; }
+    .btn-hard:hover {
+      background: #6b0000;
+      color: #fff;
+      text-shadow: 0 0 14px #ff5252, 0 0 28px #ff5252;
+      border-color: #ff5252;
+      transform: translateY(-3px);
+      box-shadow: inset 0 -4px 0 #1a0000, 0 6px 0 #1a0000, 0 0 20px rgba(255,82,82,.4);
+    }
+    .btn-hard:hover::before { opacity: 1; left: 16px; }
+
+
+    .copyright {
+      color: #9e9e9e;
+      font-size: 6px;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 0 #000;
+      text-align: center;
+    }
+
+    /* ── PIXEL DECO (side coins) ── */
+    .deco {
+      position: fixed;
+      z-index: 5;
+      font-size: 18px;
+      animation: coinBounce 1.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px var(--yellow));
+    }
+    .deco-l { left: 4%; top: 45%; animation-delay: 0s; }
+    .deco-r { right: 4%; top: 45%; animation-delay: .6s; }
+    @keyframes coinBounce {
+      0%,100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-10px) scale(1.15); }
+    }
+
+   
+    .mush {
+      position: fixed;
+      z-index: 5;
+      font-size: 20px;
+      opacity: .8;
+    }
+    .mush-l { left: 3%; bottom: 32%; }
+    .mush-r { right: 3%; bottom: 32%; }
+
+
+    @media (max-width: 480px) {
+      .wrapper { padding: 10px; gap: 12px; }
+      .menu-box { padding: 18px 14px 22px; }
+      .inner { padding: 14px 10px; gap: 12px; }
+      .deco, .mush { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars">
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+  </div>
+
+  <div class="moon"></div>
+
+  <div class="clouds">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+
+  <div class="hills">
+    <div class="hill hill1"></div>
+    <div class="hill hill2"></div>
+    <div class="hill hill3"></div>
+    <div class="hill hill4"></div>
+    <div class="bush b1"></div>
+    <div class="bush b2"></div>
+    <div class="bush b3"></div>
+    <div class="bush b4"></div>
+  </div>
+
+  <div class="deco deco-l">🪙</div>
+  <div class="deco deco-r">🪙</div>
+  <div class="mush mush-l">🍄</div>
+  <div class="mush mush-r">🍄</div>
+
+  <div class="wrapper">
+
+    <div class="score-bar">
+      <div>PLAYER<br><span>001</span></div>
+      <div style="text-align:center">TOP SCORE<br><span>000000</span></div>
+      <div style="text-align:right">HI-SCORE<br><span>999999</span></div>
+    </div>
+
+    <div class="game-title">
+      ILYES &amp; MOOTAZ<br>MINIGAMES
+    </div>
+
+    <div class="menu-box">
+      <div class="menu-title">— SELECT DIFFICULTY —</div>
+
+      <div class="inner">
+        <a href="easy.html" class="diff-btn btn-easy">EASY</a>
+        <a href="medium.html" class="diff-btn btn-medium">MEDIUM</a>
+        <a href="hard.html" class="diff-btn btn-hard">HARD</a>
+      </div>
+
+    </div>
+
+    
+
+  </div>
+
+</body>
+</html>
